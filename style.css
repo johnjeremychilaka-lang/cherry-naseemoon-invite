@@ -1,0 +1,271 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff8ed;
+  color: #4b0711;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Opening Screen */
+
+.opening-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  color: #fce9bd;
+  background:
+    radial-gradient(circle at center, #831b35 0%, #4b0711 65%, #250209 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.opening-screen::before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 1px solid #d5ae69;
+  outline: 1px solid #d5ae69;
+  outline-offset: 6px;
+  pointer-events: none;
+}
+
+.opening-content {
+  max-width: 550px;
+  position: relative;
+  z-index: 1;
+  animation: appear 1.5s ease;
+}
+
+.eyebrow {
+  color: #c59b58;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 11px;
+  margin-bottom: 22px;
+}
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.opening-content h1,
+.hero h1 {
+  font-size: clamp(42px, 10vw, 76px);
+  line-height: 1.1;
+  font-weight: 500;
+}
+
+.opening-content h1 span,
+.hero h1 span {
+  color: #d9b36f;
+  font-style: italic;
+}
+
+.wedding-label {
+  letter-spacing: 5px;
+  font-size: 12px;
+  margin-top: 30px;
+}
+
+.wedding-date {
+  color: #e5c997;
+  margin: 18px 0 35px;
+  font-size: 14px;
+}
+
+button {
+  background: linear-gradient(135deg, #e7c783, #b88742);
+  color: #4b0711;
+  border: 1px solid #f6dfae;
+  padding: 15px 35px;
+  border-radius: 3px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* Main Hero */
+
+.hero {
+  min-height: 85vh;
+  padding: 100px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background:
+    linear-gradient(rgba(75,7,17,.91), rgba(75,7,17,.94)),
+    radial-gradient(circle, #9c3850, #4b0711);
+  color: #fff0d4;
+}
+
+.hero > p:not(.eyebrow) {
+  margin-top: 20px;
+  letter-spacing: 2px;
+  color: #e3c48e;
+}
+
+/* Invitation Message */
+
+.invitation-message {
+  padding: 100px 25px;
+  max-width: 750px;
+  margin: auto;
+}
+
+.invitation-message h2,
+.countdown-section h2,
+.venue-section h2,
+footer h2 {
+  font-size: 42px;
+  font-weight: 500;
+  margin-bottom: 25px;
+}
+
+.invitation-message > p:last-child {
+  color: #78645c;
+  font-size: 14px;
+  line-height: 2.2;
+}
+
+/* Countdown */
+
+.countdown-section {
+  background: #4b0711;
+  color: #fff0d4;
+  padding: 85px 20px;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 40px;
+}
+
+.countdown div {
+  width: 100px;
+  padding: 20px 10px;
+  border: 1px solid #b99157;
+  background: rgba(255,255,255,.04);
+}
+
+.countdown strong {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 35px;
+  color: #e5c184;
+}
+
+.countdown span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+
+/* Venue */
+
+.venue-section {
+  padding: 100px 20px;
+}
+
+.venue-section h3 {
+  font-size: 27px;
+  margin: 25px 0 12px;
+}
+
+.venue-section > p:not(.eyebrow) {
+  color: #78645c;
+  font-size: 14px;
+}
+
+.venue-section a {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 13px 28px;
+  border: 1px solid #9b6d35;
+  color: #7b2835;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* Footer */
+
+footer {
+  background: #30030b;
+  color: #fff0d4;
+  padding: 75px 20px;
+}
+
+footer h3 {
+  font-size: 30px;
+  color: #d9b36f;
+  margin: 15px 0;
+}
+
+footer p {
+  font-size: 12px;
+  color: #d9c5a4;
+  margin-top: 20px;
+}
+
+/* Animation */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .countdown {
+    gap: 8px;
+  }
+
+  .countdown div {
+    width: 75px;
+    padding: 15px 5px;
+  }
+
+  .countdown strong {
+    font-size: 28px;
+  }
+
+  .invitation-message h2,
+  .countdown-section h2,
+  .venue-section h2 {
+    font-size: 34px;
+  }
+}
